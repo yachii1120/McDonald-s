@@ -1,0 +1,221 @@
+/* General Page Layout */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffbc0d;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #db0007; /* Dark red theme */
+    color: rgb(0, 0, 0);
+    padding: 10px 0;
+    text-align: center;
+}
+
+header img {
+    display: block;   /* keeps it as a block element */
+    margin: 0 auto 10px auto;        /* removes auto-centering */
+    width: 60px;
+    margin-bottom: 5px;
+    position: absolute; /* optional if you want fixed placement */
+    top: 0;           /* pushes it to the very top */
+    left: 0;          /* pushes it to the very left */
+}
+
+header h1 {
+    font-size: 1.2rem;         /* Pinaliit ang text ng title */
+    margin: 5px 0;
+}
+
+
+/* Navigation Styling */
+nav {
+    margin-top: 20px;
+    background-color: #db0007; /* McDonald's Red */
+    padding: 10px 0;
+    border-radius: 50px; /* Rounded corners para sa nav bar */
+    display: inline-block;
+    width: 100%;
+    max-width: 600px;
+}
+
+nav a {
+    text-decoration: none; 
+    display: inline-block;
+    padding: 10px 25px;
+    margin: 0 5px;
+    color: white;               /* Puting text para mabasa sa pula */
+    font-weight: bold;
+    font-size: 1.1em;
+    border-radius: 25px;
+    transition: all 0.3s ease;  /* Para smooth ang animation */
+}
+
+/* Hover Effect: Nagiging dilaw ang background at itim ang text */
+nav a:hover {
+    background-color: #ffbc0d;  /* McDonald's Gold/Yellow */
+    color: #292929;             /* Dark gray/black text */
+    transform: translateY(-3px); /* Umaangat onti pag tinuro */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Optional: Style para sa active link (kung nasaan yung user) */
+nav a:active {
+    transform: scale(0.95);
+}
+
+
+/* Main Content */
+main {
+    background: white;
+    margin: auto;              /* Gitnang-gitna (Vertical & Horizontal) */
+    width: 90%;
+    max-width: 500px;          /* Mas maliit na width para mukhang compact */
+    max-height: 80vh;          /* Hindi lalampas sa 80% ng height ng screen */
+    padding: 15px;
+    border-radius: 20px;       /* Mas bilugan na border radius */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow-y: auto;          /* Kung sakaling sumobra ang items, sa loob lang siya mag-scroll */
+}
+
+/* Menu Items */
+/* Inaayos ang container para magkatabi ang pic at text area */
+.menu-item {
+    display: flex;
+    align-items: center; 
+    margin-bottom: 10px;
+}
+
+/* Nilipat yung pic onti sa kanan */
+.menu-item img {
+    width: 80px;               /* Pinaliit mula 150px para magkasya */
+    height: auto;
+    margin-right: 15px;
+    margin-left: 10px;
+    border-radius: 8px;
+}
+
+/* Container para sa quantity at label */
+.item-info {
+    display: flex;
+    flex-direction: row; /* Para horizontal ang quantity at text */
+    align-items: center;
+    gap: 15px; /* Space sa pagitan ng box at ng pangalan ng pagkain */
+}
+
+/* Sinisiguro na ang input (quantity) ay laging nasa kaliwa ng label */
+.item-info input[type="number"] {
+    order: 1; /* Unang lalabas (kaliwa) */
+    width: 50px;
+    text-align: center;
+}
+
+.item-info label {
+    order: 2; /* Kasunod ng input (kanan) */
+    width: auto;
+    font-weight: bold;
+}
+
+form div {
+    display: flex;          /* Aligns image and text side-by-side */
+    align-items: center;    /* Centers items vertically */
+    margin-bottom: 20px;
+    gap: 20px;              /* Adds space between the image and the text */
+}
+
+form div img {
+    margin-left: 20px;      /* Moves the picture slightly to the right */
+    border-radius: 8px;     /* Optional: makes image corners look cleaner */
+}
+
+/* Container for label and input to keep them together */
+.item-controls {
+    display: flex;
+    flex-direction: column; /* Stacks label and input box vertically */
+}
+
+label {
+    display: block;
+    width: auto;            /* Adjusted from 200px for better fit */
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+h2, h3 {
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+input[type="number"] {
+    padding: 3px;
+    width: 45px;
+}
+
+/* Container para sa Senior Checkbox */
+.senior-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Para lumaki onti yung checkbox at madaling i-click */
+#isSenior {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.senior-container label {
+    width: auto;
+    cursor: pointer;
+}
+
+/* Buttons */
+button {
+    background-color: #8b1a1a;
+    color: white;
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #a52a2a; /* mas light na shade */
+    transform: scale(1.1); /* lalaki ng 10% */
+}
+
+
+/* Results Section */
+#results {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #b22222;
+    border-radius: 8px;
+    background-color: #fff5f5;
+}
+
+#results h3 {
+    margin-top: 0;
+    color: #b22222;
+}
+
+#results p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+#results strong {
+    font-size: 18px;
+}

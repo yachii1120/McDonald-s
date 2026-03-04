@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Main Course - Mc Donald's</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function computeTotal() {
+            // 1. Mga Presyo
+            let price1 = 139; 
+            let price2 = 129; 
+            let price3 = 159; 
+
+            // 2. Kunin ang quantities (Gumamit ng parseInt para sigurado)
+            let qty1 = parseInt(document.getElementById("item1").value) || 0;
+            let qty2 = parseInt(document.getElementById("item2").value) || 0;
+            let qty3 = parseInt(document.getElementById("item3").value) || 0;
+
+            // 3. Subtotal
+            let subtotal = (price1 * qty1) + (price2 * qty2) + (price3 * qty3);
+
+            // 4. Checkbox Logic para sa Senior Citizen
+            // Binago natin mula .value papuntang .checked
+            let isSenior = document.getElementById("isSenior").checked; 
+            let discount = 0;
+
+            if (isSenior) {
+                discount = subtotal * 0.12; // 12% discount
+            }
+
+            let finalTotal = subtotal - discount;
+
+            // 5. Display results
+            document.getElementById("subtotal").innerText = "₱" + subtotal.toFixed(2);
+            document.getElementById("discount").innerText = "₱" + discount.toFixed(2);
+            document.getElementById("finalTotal").innerText = "₱" + finalTotal.toFixed(2);
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <img src="image/logo.png" alt="Mc Donald's Logo" width="150">
+        <h1>Mc Donald's - Main Course</h1>
+        <nav>
+            <a href="index.html">Main Course</a> |
+            <a href="drinks.html">Drinks</a> |
+            <a href="dessert.html">Dessert</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Menu</h2>
+        <form>
+            <div class="menu-item">
+                <img src="image/1pc.chkn.jpg" alt="1pc. Chicken McDo with Rice" width="150">
+                <div class="item-info">
+                    <input type="number" id="item1" value="0" min="0">
+                    <label>1pc. Chicken McDo with Rice (₱139)</label>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="image/1pc ala king.jpg" alt="Crispy Chicken Fillet ala King with Rice" width="150">
+                <div class="item-info">
+                    <input type="number" id="item2" value="0" min="0">
+                    <label>Crispy Chicken Fillet ala King with Rice (₱129)</label>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="image/mcspa.jpg" alt="1pc. Chicken McDo with McSpaghetti" width="150">
+                <div class="item-info">
+                    <input type="number" id="item3" value="0" min="0">
+                    <label>1pc. Chicken McDo with McSpaghetti (₱159)</label>
+                </div>
+            </div>
+
+            <h3>Customer Info</h3>
+            <div class="senior-container">
+                <input type="checkbox" id="isSenior">
+                <label for="isSenior">Senior Citizen (12% Discount)</label>
+            </div>
+            <br><br>
+            <button type="button" onclick="computeTotal()">Place Order</button>
+        </form>
+
+        <section id="results">
+            <h3>Order Summary</h3>
+            <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+            <p>Discount: <span id="discount">₱0.00</span></p>
+            <p><strong>Final Total: <span id="finalTotal">₱0.00</span></strong></p>
+        </section>
+    </main>
+</body>
+</html>

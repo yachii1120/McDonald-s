@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drinks - Mc Donald's</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function computeTotal() {
+            let price1 = 59;  // Coke Zero
+            let price2 = 79;  // Coke Float
+            let price3 = 59;  // Coke
+
+            let qty1 = parseInt(document.getElementById("item1").value) || 0;
+            let qty2 = parseInt(document.getElementById("item2").value) || 0;
+            let qty3 = parseInt(document.getElementById("item3").value) || 0;
+
+            let subtotal = (price1 * qty1) + (price2 * qty2) + (price3 * qty3);
+            let isSenior = document.getElementById("isSenior").checked;
+            let discount = isSenior ? (subtotal * 0.12) : 0;
+            let finalTotal = subtotal - discount;
+
+            document.getElementById("subtotal").innerText = "₱" + subtotal.toFixed(2);
+            document.getElementById("discount").innerText = "₱" + discount.toFixed(2);
+            document.getElementById("finalTotal").innerText = "₱" + finalTotal.toFixed(2);
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <img src="image/logo.png" alt="Mc Donald's logo" width="150">
+        <h1>Mc Donald's - Drinks</h1>
+        <nav>
+            <a href="index.html">Main Course</a> |
+            <a href="drinks.html">Drinks</a> |
+            <a href="dessert.html">Dessert</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Menu</h2>
+        <form>
+            <div class="menu-item">
+                <img src="image/cokezero.jpg" alt="Coke Zero" width="150">
+                <div class="item-info">
+                    <input type="number" id="item1" value="0" min="0">
+                    <label>Coke Zero (₱59)</label>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="image/cokefloat.jpg" alt="Coke Float" width="150">
+                <div class="item-info">
+                    <input type="number" id="item2" value="0" min="0">
+                    <label>Coke Float (₱79)</label>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="image/coke.jpg" alt="Coke" width="150">
+                <div class="item-info">
+                    <input type="number" id="item3" value="0" min="0">
+                    <label>Coke (₱59)</label>
+                </div>
+            </div>
+            <h3>Customer Info</h3>
+            <div class="senior-container">
+                <input type="checkbox" id="isSenior">
+                <label for="isSenior">Senior Citizen (12% Discount)</label>
+            </div>
+            <br><br>
+            <button type="button" onclick="computeTotal()">Place Order</button>
+        </form>
+        <section id="results">
+            <h3>Order Summary</h3>
+            <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+            <p>Discount: <span id="discount">₱0.00</span></p>
+            <p><strong>Final Total: <span id="finalTotal">₱0.00</span></strong></p>
+        </section>
+    </main>
+</body>
+</html>
